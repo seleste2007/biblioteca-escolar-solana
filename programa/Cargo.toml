@@ -1,6 +1,6 @@
 # Referencia: Solana Playground no necesita este archivo (usa su propio Cargo.toml).
 [package]
-name = "tareas_escolares"
+name = "biblioteca_escolar"
 version = "0.1.0"
 edition = "2021"
 
