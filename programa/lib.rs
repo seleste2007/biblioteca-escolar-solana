@@ -1,10 +1,10 @@
 // Programa: Biblioteca Escolar (Solana + Anchor)
 // Modelo: Biblioteca (bibliotecario) -> Libro -> Préstamo, todas como PDAs.
-// Pegar en Solana Playground (src/lib.rs). Al hacer Build, Playground rellena declare_id!.
+// Pegar en Solana Playground (src/lib.rs) y poner el Program ID en la línea de abajo.
 
 use anchor_lang::prelude::*;
 
-declare_id!("11111111111111111111111111111111");
+declare_id!("3gYEvmC2PEgr2cFRiPAVwhL9KcRJPc7UzTG82iEP5kf4");
 
 const MAX_TEXTO: usize = 32;
 const MAX_EJEMPLARES: u8 = 20;

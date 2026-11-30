@@ -8,8 +8,8 @@ Proyecto final del **Solana Engineering Track: Advanced (WayLearn)**.
 | **Nombre para el certificado** | `SELESTE RUBI MARCOS JUAN` |
 | **Correo de registro** | `marcosjuanseleste@gmail.com` |
 | **Red** | Devnet |
-| **Program ID** | `COMPLETAR_PROGRAM_ID` |
-| **Transacción verificable** | `COMPLETAR_ENLACE_A_UNA_TRANSACCION` |
+| **Program ID** | `3gYEvmC2PEgr2cFRiPAVwhL9KcRJPc7UzTG82iEP5kf4` |
+| **Transacción verificable** | [prestar_libro en el Explorer](https://explorer.solana.com/tx/22UUTHUvLsXVZAPHTuiwWTmh3LBm5BQvpCxvUpyAPqBvDXvhrzARw4EoWHXmx7ZupXNgqF5jFQnm78wCLBw5Ug2U?cluster=devnet) |
 
 ---
 
@@ -141,15 +141,20 @@ Cada operación confirmada muestra su firma con un enlace a `explorer.solana.com
 
 ## 8. Evidencias
 
-Historial del programa en el Explorer: `https://explorer.solana.com/address/COMPLETAR_PROGRAM_ID?cluster=devnet`
+Firmas obtenidas al correr `tests-playground/anchor.test.ts` en Solana Playground (13 pruebas aprobadas, 0 fallidas).
+
+Historial del programa en el Explorer: `https://explorer.solana.com/address/3gYEvmC2PEgr2cFRiPAVwhL9KcRJPc7UzTG82iEP5kf4?cluster=devnet`
 
 | Operación | Firma (Devnet) |
 |---|---|
-| crear_biblioteca | `COMPLETAR` |
-| agregar_libro | `COMPLETAR` |
-| prestar_libro | `COMPLETAR` |
-| devolver_libro | `COMPLETAR` |
-| eliminar_prestamo | `COMPLETAR` |
+| crear_biblioteca | [`4JDFAZUfCRPrZvWqcswj…`](https://explorer.solana.com/tx/4JDFAZUfCRPrZvWqcswjVgQ4dDnhodCDZVbrhqyQ1uBaCximgnMFDmbTX6BWx66uJ74W4Y7gwLpz1GpZqoAoZtuE?cluster=devnet) |
+| agregar_libro | [`22vEBPjjfotXGsHbD27S…`](https://explorer.solana.com/tx/22vEBPjjfotXGsHbD27SXU59FfGJgmdU5v9Ep6rVtU92HFbtwjLEUgUZmXyD76XGaWgjqHH5fYZfiPxcSoWM2GZZ?cluster=devnet) |
+| prestar_libro | [`22UUTHUvLsXVZAPHTuiw…`](https://explorer.solana.com/tx/22UUTHUvLsXVZAPHTuiwWTmh3LBm5BQvpCxvUpyAPqBvDXvhrzARw4EoWHXmx7ZupXNgqF5jFQnm78wCLBw5Ug2U?cluster=devnet) |
+| devolver_libro | [`4k2CBtGgR4zZTkp5BnYT…`](https://explorer.solana.com/tx/4k2CBtGgR4zZTkp5BnYT6WsCPQmMcioSctegZ87FRPpjWpeV9h9FAusm1QbAjEpeRGG6uuBcc9KiN8krp1aQogX7?cluster=devnet) |
+| actualizar_ejemplares | [`Ysb6gsgLApMz1rnDRRyM…`](https://explorer.solana.com/tx/Ysb6gsgLApMz1rnDRRyMjC9DKab1yN8HAi3uCHNrXGVFCdwxEBNzd3TqA8zokVfkFMYgXxe7gAMVD76q2dDUHJr?cluster=devnet) |
+| eliminar_prestamo | [`pPdhbKFm57Xwh4hxggjF…`](https://explorer.solana.com/tx/pPdhbKFm57Xwh4hxggjFvcDpNypXHqgEXTcfrkWfEqCUwHLLXnET1L1imHfKVU7oxsNtsqxEBxoXCBViGwCdA7X?cluster=devnet) |
+| eliminar_libro | [`375erkDmCRLN5PTK6ZuV…`](https://explorer.solana.com/tx/375erkDmCRLN5PTK6ZuVjG8sQhhJJQvsEDueV1mYvnsz3bcnd2G2GMQ5imZCuTu7c6Ybo5KtGJWhjFwduZHqteyg?cluster=devnet) |
+| eliminar_biblioteca | [`4o6FDWay4f59PbwY5xeZ…`](https://explorer.solana.com/tx/4o6FDWay4f59PbwY5xeZY2pFtEsuFKLPFZvzwRGAUrrtSJPfYTFG7bHX3q6WJWYjUS7LJy8MhMwGsxSVZAqQk3LJ?cluster=devnet) |
 | Rechazo: prestar sin ejemplares | El programa lo rechaza en la simulación y no se envía. Ver `images/rechazo.png` |
 
 ![Pantalla principal](images/app.png)

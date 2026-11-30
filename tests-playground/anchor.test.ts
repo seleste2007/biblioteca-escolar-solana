@@ -25,6 +25,27 @@ describe("Biblioteca Escolar", () => {
   const ctxLibro = { bibliotecario, biblioteca, libro };
   const ctxPrestamo = (prestamo: web3.PublicKey) => ({ bibliotecario, biblioteca, libro, prestamo });
 
+  /**
+   * Devnet a veces tarda en reflejar una transacción ya confirmada.
+   * Vuelve a leer (hasta ~30 s) hasta que el dato cumpla la condición.
+   */
+  async function leerHasta<T>(leer: () => Promise<T>, listo: (v: T) => boolean): Promise<T> {
+    let ultimo: any;
+    for (let i = 0; i < 30; i++) {
+      try {
+        ultimo = await leer();
+        if (listo(ultimo)) return ultimo;
+      } catch (e) {
+        ultimo = e; // la cuenta todavía no aparece en el RPC
+      }
+      // Playground no tiene setTimeout: esperamos ~1 s comprobando el reloj.
+      const fin = Date.now() + 1000;
+      while (Date.now() < fin) {}
+    }
+    if (ultimo instanceof Error) throw ultimo;
+    return ultimo;
+  }
+
   /** Espera que la promesa falle con el error indicado (caso de rechazo). */
   async function debeFallar(p: Promise<unknown>, error: string | string[]) {
     const esperados = Array.isArray(error) ? error : [error];
@@ -48,8 +69,8 @@ describe("Biblioteca Escolar", () => {
       .accounts({ ...ctxLibro, systemProgram: sistema }).rpc();
     console.log("agregar_libro:", tx);
 
-    const b = await pg.program.account.biblioteca.fetch(biblioteca);
-    const l = await pg.program.account.libro.fetch(libro);
+    const b = await leerHasta(() => pg.program.account.biblioteca.fetch(biblioteca), (x) => x.totalLibros === 1);
+    const l = await leerHasta(() => pg.program.account.libro.fetch(libro), (x) => x.disponibles === 2);
     assert.equal(b.totalLibros, 1);
     assert.equal(l.ejemplares, 2);
     assert.equal(l.disponibles, 2);
@@ -73,7 +94,7 @@ describe("Biblioteca Escolar", () => {
       .accounts({ ...ctxPrestamo(pMaria), systemProgram: sistema }).rpc();
     console.log("prestar_libro (María):", tx);
 
-    const l = await pg.program.account.libro.fetch(libro);
+    const l = await leerHasta(() => pg.program.account.libro.fetch(libro), (x) => x.disponibles === 0);
     assert.equal(l.disponibles, 0);
     assert.equal(l.prestamosRegistrados, 2);
   });
@@ -127,8 +148,8 @@ describe("Biblioteca Escolar", () => {
   it("devuelve el libro de Juan y libera un ejemplar", async () => {
     const tx = await pg.program.methods.devolverLibro().accounts(ctxPrestamo(pJuan)).rpc();
     console.log("devolver_libro (Juan):", tx);
-    const p = await pg.program.account.prestamo.fetch(pJuan);
-    const l = await pg.program.account.libro.fetch(libro);
+    const p = await leerHasta(() => pg.program.account.prestamo.fetch(pJuan), (x) => x.devuelto);
+    const l = await leerHasta(() => pg.program.account.libro.fetch(libro), (x) => x.disponibles === 1);
     assert.equal(p.devuelto, true);
     assert.equal(l.disponibles, 1);
   });
@@ -140,7 +161,7 @@ describe("Biblioteca Escolar", () => {
   it("aumenta los ejemplares a 3", async () => {
     const tx = await pg.program.methods.actualizarEjemplares(3).accounts(ctxLibro).rpc();
     console.log("actualizar_ejemplares:", tx);
-    const l = await pg.program.account.libro.fetch(libro);
+    const l = await leerHasta(() => pg.program.account.libro.fetch(libro), (x) => x.ejemplares === 3);
     assert.equal(l.ejemplares, 3);
     assert.equal(l.disponibles, 2); // 3 ejemplares - 1 prestado (María)
   });
@@ -157,8 +178,9 @@ describe("Biblioteca Escolar", () => {
     tx = await pg.program.methods.eliminarBiblioteca().accounts({ bibliotecario, biblioteca }).rpc();
     console.log("eliminar_biblioteca:", tx);
 
-    assert.equal(await pg.connection.getAccountInfo(pJuan), null);
-    assert.equal(await pg.connection.getAccountInfo(libro), null);
-    assert.equal(await pg.connection.getAccountInfo(biblioteca), null);
+    const cerrada = (cuenta: web3.PublicKey) => leerHasta(() => pg.connection.getAccountInfo(cuenta), (x) => x === null);
+    assert.equal(await cerrada(pJuan), null);
+    assert.equal(await cerrada(libro), null);
+    assert.equal(await cerrada(biblioteca), null);
   });
 });
