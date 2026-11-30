@@ -1,0 +1,502 @@
+{
+  "address": "11111111111111111111111111111111",
+  "metadata": {
+    "name": "biblioteca_escolar",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Biblioteca escolar: bibliotecas, libros y préstamos en Solana"
+  },
+  "instructions": [
+    {
+      "name": "crear_biblioteca",
+      "docs": [
+        "Crea una biblioteca. El firmante queda como bibliotecario (autoridad)."
+      ],
+      "discriminator": [
+        240,
+        50,
+        132,
+        205,
+        92,
+        245,
+        20,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "biblioteca",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "nombre",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "eliminar_biblioteca",
+      "docs": [
+        "Cierra la biblioteca. Regla: solo si ya no tiene libros."
+      ],
+      "discriminator": [
+        205,
+        137,
+        225,
+        252,
+        222,
+        196,
+        24,
+        71
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "biblioteca",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "agregar_libro",
+      "docs": [
+        "Registra un libro con su número de ejemplares (1 a 20)."
+      ],
+      "discriminator": [
+        50,
+        223,
+        114,
+        112,
+        75,
+        75,
+        0,
+        104
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "biblioteca",
+          "writable": true
+        },
+        {
+          "name": "libro",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "titulo",
+          "type": "string"
+        },
+        {
+          "name": "autor",
+          "type": "string"
+        },
+        {
+          "name": "ejemplares",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "actualizar_ejemplares",
+      "docs": [
+        "Cambia el número de ejemplares.",
+        "Regla: no puede quedar por debajo de los ejemplares que están prestados ahora."
+      ],
+      "discriminator": [
+        215,
+        11,
+        84,
+        94,
+        153,
+        122,
+        69,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "signer": true
+        },
+        {
+          "name": "biblioteca"
+        },
+        {
+          "name": "libro",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "ejemplares",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "eliminar_libro",
+      "docs": [
+        "Cierra el libro. Regla: solo si no tiene préstamos registrados."
+      ],
+      "discriminator": [
+        131,
+        109,
+        56,
+        244,
+        173,
+        11,
+        206,
+        41
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "biblioteca",
+          "writable": true
+        },
+        {
+          "name": "libro",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "prestar_libro",
+      "docs": [
+        "Presta un ejemplar a un lector. Regla: debe haber ejemplares disponibles."
+      ],
+      "discriminator": [
+        90,
+        20,
+        82,
+        124,
+        28,
+        204,
+        58,
+        93
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "biblioteca"
+        },
+        {
+          "name": "libro",
+          "writable": true
+        },
+        {
+          "name": "prestamo",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "lector",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "devolver_libro",
+      "docs": [
+        "Marca el préstamo como devuelto y libera el ejemplar.",
+        "Regla: no se puede devolver dos veces."
+      ],
+      "discriminator": [
+        53,
+        20,
+        3,
+        104,
+        171,
+        196,
+        21,
+        199
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "signer": true
+        },
+        {
+          "name": "biblioteca"
+        },
+        {
+          "name": "libro",
+          "writable": true
+        },
+        {
+          "name": "prestamo",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "eliminar_prestamo",
+      "docs": [
+        "Cierra el préstamo y devuelve la renta al bibliotecario.",
+        "Regla: solo se pueden eliminar préstamos ya devueltos."
+      ],
+      "discriminator": [
+        131,
+        92,
+        165,
+        68,
+        65,
+        87,
+        128,
+        245
+      ],
+      "accounts": [
+        {
+          "name": "bibliotecario",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "biblioteca"
+        },
+        {
+          "name": "libro",
+          "writable": true
+        },
+        {
+          "name": "prestamo",
+          "writable": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Biblioteca",
+      "discriminator": [
+        15,
+        189,
+        171,
+        42,
+        74,
+        187,
+        228,
+        54
+      ]
+    },
+    {
+      "name": "Libro",
+      "discriminator": [
+        173,
+        33,
+        156,
+        18,
+        93,
+        208,
+        117,
+        57
+      ]
+    },
+    {
+      "name": "Prestamo",
+      "discriminator": [
+        32,
+        130,
+        53,
+        121,
+        130,
+        244,
+        134,
+        115
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "TextoVacio",
+      "msg": "El texto no puede estar vacío"
+    },
+    {
+      "code": 6001,
+      "name": "TextoMuyLargo",
+      "msg": "El texto supera los 32 caracteres"
+    },
+    {
+      "code": 6002,
+      "name": "EjemplaresInvalidos",
+      "msg": "Los ejemplares deben estar entre 1 y 20"
+    },
+    {
+      "code": 6003,
+      "name": "EjemplaresMenoresQuePrestados",
+      "msg": "No puede haber menos ejemplares que los que están prestados"
+    },
+    {
+      "code": 6004,
+      "name": "SinEjemplares",
+      "msg": "No hay ejemplares disponibles para prestar"
+    },
+    {
+      "code": 6005,
+      "name": "NoAutorizado",
+      "msg": "Solo el bibliotecario puede hacer esta operación"
+    },
+    {
+      "code": 6006,
+      "name": "CuentaNoRelacionada",
+      "msg": "La cuenta no pertenece a esta biblioteca o libro"
+    },
+    {
+      "code": 6007,
+      "name": "BibliotecaConLibros",
+      "msg": "No se puede eliminar una biblioteca que todavía tiene libros"
+    },
+    {
+      "code": 6008,
+      "name": "LibroConPrestamos",
+      "msg": "No se puede eliminar un libro con préstamos registrados"
+    },
+    {
+      "code": 6009,
+      "name": "PrestamoNoDevuelto",
+      "msg": "Solo se pueden eliminar préstamos ya devueltos"
+    },
+    {
+      "code": 6010,
+      "name": "PrestamoYaDevuelto",
+      "msg": "Este préstamo ya fue devuelto"
+    },
+    {
+      "code": 6011,
+      "name": "Desbordamiento",
+      "msg": "Desbordamiento numérico"
+    }
+  ],
+  "types": [
+    {
+      "name": "Biblioteca",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bibliotecario",
+            "type": "pubkey"
+          },
+          {
+            "name": "nombre",
+            "type": "string"
+          },
+          {
+            "name": "total_libros",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Libro",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "biblioteca",
+            "type": "pubkey"
+          },
+          {
+            "name": "titulo",
+            "type": "string"
+          },
+          {
+            "name": "autor",
+            "type": "string"
+          },
+          {
+            "name": "ejemplares",
+            "type": "u8"
+          },
+          {
+            "name": "disponibles",
+            "type": "u8"
+          },
+          {
+            "name": "prestamos_registrados",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Prestamo",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "libro",
+            "type": "pubkey"
+          },
+          {
+            "name": "lector",
+            "type": "string"
+          },
+          {
+            "name": "fecha_prestamo",
+            "type": "i64"
+          },
+          {
+            "name": "fecha_devolucion",
+            "type": "i64"
+          },
+          {
+            "name": "devuelto",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
