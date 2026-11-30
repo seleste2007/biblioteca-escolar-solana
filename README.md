@@ -5,8 +5,8 @@ Proyecto final del **Solana Engineering Track: Advanced (WayLearn)**.
 | Dato | Valor |
 |---|---|
 | **Ruta elegida** | Proyecto propio |
-| **Nombre para el certificado** | `SELESTE MARCOS JUAN` |
-| **Correo de registro** | `COMPLETAR_CORREO_DE_REGISTRO` |
+| **Nombre para el certificado** | `SELESTE RUBI MARCOS JUAN` |
+| **Correo de registro** | `marcosjuanseleste@gmail.com` |
 | **Red** | Devnet |
 | **Program ID** | `COMPLETAR_PROGRAM_ID` |
 | **Transacción verificable** | `COMPLETAR_ENLACE_A_UNA_TRANSACCION` |
